@@ -53,4 +53,4 @@ python3 -m http.server 8000   # poi apri http://localhost:8000
 
 Il sito **non è pubblicato** e il repository non ha remote. Va pubblicato su GitHub Pages solo su indicazione esplicita dell'utente.
 
-Nota: `404.html` usa link relativi; se il sito viene pubblicato in una sottocartella (es. `utente.github.io/vale-site/`), la pagina 404 servita su un percorso annidato può perdere stile e link. Con un dominio dedicato o un sito `utente.github.io` il problema non si presenta.
+Nota: `404.html` usa percorsi assoluti con il prefisso `/vale-app/` (sito pubblicato in `valeappsupport.github.io/vale-app/`). Se il sito cambia indirizzo (dominio proprio o altro repository), aggiornare il prefisso in `404.html`.

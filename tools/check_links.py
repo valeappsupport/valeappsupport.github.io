@@ -72,6 +72,7 @@ def check_external(url):
 def main():
     global ROOT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    BASE_PATH = "/vale-app/"  # prefisso di GitHub Pages (valeappsupport.github.io/vale-app/)
     ap.add_argument("--external", action="store_true", help="controlla anche i link http(s) esterni")
     ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -87,6 +88,9 @@ def main():
                 external.setdefault(link, page.relative_to(ROOT))
             elif link.startswith("//") or urlparse(link).scheme:
                 errors.append(f"{page.relative_to(ROOT)}: schema non gestito -> {link}")
+            elif link.startswith(BASE_PATH):
+                # percorso assoluto del sito pubblicato (usato da 404.html): si risolve dalla radice
+                check_internal(ROOT / "index.html", link[len(BASE_PATH):], errors)
             else:
                 check_internal(page, link, errors)
     # url(...) nei CSS (font)
