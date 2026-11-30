@@ -53,4 +53,4 @@ python3 -m http.server 8000   # poi apri http://localhost:8000
 
 Il sito **non è pubblicato** e il repository non ha remote. Va pubblicato su GitHub Pages solo su indicazione esplicita dell'utente.
 
-Nota: `404.html` usa percorsi assoluti con il prefisso `/vale-app/` (sito pubblicato in `valeappsupport.github.io/vale-app/`). Se il sito cambia indirizzo (dominio proprio o altro repository), aggiornare il prefisso in `404.html`.
+Nota: `404.html` usa percorsi assoluti dalla radice `/` (sito pubblicato in `https://valeappsupport.github.io/`). Se il sito cambia indirizzo (dominio proprio o altro repository), aggiornare il prefisso in `404.html`.

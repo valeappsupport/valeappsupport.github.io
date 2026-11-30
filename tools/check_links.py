@@ -72,7 +72,7 @@ def check_external(url):
 def main():
     global ROOT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    BASE_PATH = "/vale-app/"  # prefisso di GitHub Pages (valeappsupport.github.io/vale-app/)
+    BASE_PATH = "/"  # radice del sito pubblicato (valeappsupport.github.io)
     ap.add_argument("--external", action="store_true", help="controlla anche i link http(s) esterni")
     ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args()
